@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>verificador arqueologico</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <h1>Verificador de sitio arqueologico</h1>
+  <p id="info">verificando localização...</p>
+
+  <div id="map-container">
+    <div id="map"></div>
+  </div>
+
+  <script>
+    var sitios = [
+      { nome: "Casa Branca", lat: -30.062324, lon: -51.13956 },
+      { nome: "Fazenda Lomba do Pinheiro", lat: -30.259148, lon: -51.136875 },
+      { nome: "Largo Glênio Peres", lat: -30.046496, lon: -51.228747 },
+      { nome: "Parque da Redenção", lat: -30.032077, lon: -51.216786 },
+      { nome: "Pinacoteca Municipal", lat: -30.033759, lon: -51.232179 },
+      { nome: "Praça da Alfândega", lat: -30.029485, lon: -51.231095 },
+      { nome: "Praça Parobé", lat: -30.027461, lon: -51.227128 },
+      { nome: "Quilombo Do Areal", lat: -30.041991, lon: -51.224587 },
+      { nome: "Riachuelo 653", lat: -30.035206, lon: -51.233907 },
+      { nome: "Rua Irmão José Otão", lat: -30.030533, lon: -51.2187 },
+      { nome: "Studio Clio", lat: -30.040867, lon: -51.222137 },
+      { nome: "Antiga Cervejaria Brahma", lat: -30.02507727, lon: -51.21174291 },
+      { nome: "Antigo Quartel do Oitavo", lat: -30.032349, lon: -51.223706 },
+      { nome: "ANTIGO TRAPICHE DO ASSEIO PÚBLICO", lat: -30.07846268, lon: -51.24728501 },
+      { nome: "ARRAIAL DO MENINO DEUS", lat: -30.048268, lon: -51.22403271 },
+      { nome: "Aterro 1 - Ilha do Quilombo", lat: -29.970517, lon: -51.26845 },
+      { nome: "ATERRO DA FÁBRICA PORCELANAS RENNER", lat: -30.00735943, lon: -51.14162549 },
+      { nome: "Avenida Pernambuco - Conduto Forçado Álvaro Chaves", lat: -30.01642006, lon: -51.20195598 },
+      { nome: "Casa Godoy", lat: -30.029249, lon: -51.216829 },
+      { nome: "Casas da Caridade", lat: -30.03192759, lon: -51.22100759 },
+      { nome: "Cemitério da Igreja Matriz", lat: -30.03473863, lon: -51.23019429 },
+      { nome: "Cemitério da Igreja Matriz", lat: -30.03489205, lon: -51.23019465 },
+      { nome: "Centro Histórico - Rede DMAE", lat: -30.02898659, lon: -51.2269659 },
+      { nome: "Centro Histórico - Rede DMAE", lat: -30.02890528, lon: -51.22701757 },
+      { nome: "CENTRO HISTÓRICO - REDE GVT", lat: -30.0284107, lon: -51.2272975 },
+      { nome: "CENTRO HISTÓRICO - REDE SULGÁS", lat: -30.032115, lon: -51.228767 },
+      { nome: "CHÁCARA DE MARCIANO DE SOUZA ROCHA", lat: -30.00581913, lon: -51.14228598 },
+      { nome: "CHÁCARA DO COMENDADOR FERREIRA DE AZEVEDO", lat: -30.04958874, lon: -51.22744854 },
+      { nome: "Complexo Usina Termelétrica e Casa de Correção", lat: -30.03487387, lon: -51.24035907 },
+      { nome: "Hospedaria dos Imigrantes", lat: -30.0925915, lon: -51.24682908 },
+      { nome: "Igreja de Nossa Senhora das Dores", lat: -30.032261, lon: -51.234758 },
+      { nome: "Ilha das Pedras Brancas", lat: -30.12076317, lon: -51.28798652 },
+      { nome: "Interceptor do Salso-Bolognesi-Moradas da Hípica", lat: -30.165422, lon: -51.173764 },
+      { nome: "Lageado - Beco do Cerro", lat: -30.193517, lon: -51.123539 },
+      { nome: "Lami Bernardes", lat: -30.24028787, lon: -51.0740325 },
+      { nome: "Lomba do Pinheiro", lat: -30.110428, lon: -51.122772 },
+      { nome: "Mercado Público", lat: -30.02771, lon: -51.227784 },
+      { nome: "Paço Municipal", lat: -30.02802701, lon: -51.22868533 },
+      { nome: "Paço Municipal", lat: -30.02803604, lon: -51.22868535 },
+      { nome: "Praça Brigadeiro Sampaio", lat: -30.03117734, lon: -51.23842104 },
+      { nome: "Praça Brigadeiro Sampaio", lat: -30.03202565, lon: -51.23842307 },
+      { nome: "Praça da Matriz de Porto Alegre-RS", lat: -30.03285812, lon: -51.23018563 },
+      { nome: "Praça Rui Barbosa", lat: -30.026439, lon: -51.224503 },
+      { nome: "Reserva Biológica do Lami", lat: -30.23606864, lon: -51.09554284 },
+      { nome: "RS-C-71: Ilha Chico Manuel", lat: -30.26534867, lon: -51.16321841 },
+      { nome: "Rua Eudoro Berlink - n. 939/esquina Rua Carlos Trem Filho - Conduto Forçado Alvaro Chaves", lat: -30.02400395, lon: -51.18755597 },
+      { nome: "Rua Mata Bacelar 41 - Conduta Forçado Álvaro Chaves", lat: -30.02094171, lon: -51.19575324 },
+      { nome: "Rua Uruguai - Rede DEP", lat: -30.028458, lon: -51.2287 },
+      { nome: "Saco do Quilombo", lat: -29.991667, lon: -51.258333 },
+      { nome: "Santa Casa de Misericórdia", lat: -30.03031234, lon: -51.22092103 },
+      { nome: "Estrada do Mato Grosso", lat: -30.07652149, lon: -51.13247397 },
+      { nome: "Solar da Travessa Paraíso", lat: -30.066408, lon: -51.227861 },
+      { nome: "Solar dos Câmara - Jardim 1", lat: -30.033287, lon: -51.231527 },
+      { nome: "Solar Lopo Gonçalves", lat: -30.041985, lon: -51.224786 }
+    ];
+
+function haversine(lat1, lon1, lat2, lon2) {
+  var dx = (lon2 - lon1) * 111.32 * Math.cos((lat1 + lat2) * Math.PI / 360);
+  var dy = (lat2 - lat1) * 110.574;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+
+navigator.geolocation.getCurrentPosition(function(pos) {
+  var lat = pos.coords.latitude;
+  var lon = pos.coords.longitude;
+  var encontrado = "em nenhum sítio arqueológico.";
+  for (var i = 0; i < sitios.length; i++) {
+    var d = haversine(lat, lon, sitios[i].lat, sitios[i].lon);
+    if (d < 0.1) {
+      encontrado = "próximo a: " + sitios[i].nome;
+      break;
+    }
+  }
+
+  document.getElementById("info").innerText = "Você está " + encontrado;
+
+  var mapFrame = document.createElement("iframe");
+  mapFrame.width = "50%";
+  mapFrame.height = "400";
+  mapFrame.style.border = "0";
+  mapFrame.loading = "lazy";
+  mapFrame.referrerPolicy = "no-referrer-when-downgrade";
+  mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=13&output=embed`;
+  mapFrame.className = "tarotei";
+
+  document.body.appendChild(mapFrame);
+
+}, function(err) {
+  document.getElementById("info").innerText = "não foi possível acessar sua localização.";
+});
+  </script>
+</body>
+</html>
